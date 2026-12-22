@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalachor Tracker - Arman Ali</title>
+  <style>
+    :root {
+      --bg: #060912;
+      --card: rgba(15, 23, 42, 0.85);
+      --neon: #00f5d4;
+      --neon2: #7b61ff;
+      --text: #e8f3ff;
+      --muted: #94a3b8;
+      --danger: #ff4d6d;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(0, 245, 212, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 85%, rgba(123, 97, 255, 0.16), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .wrap { width: min(100%, 920px); margin-top: 12px; }
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 0 30px rgba(0, 245, 212, 0.12);
+      margin-bottom: 16px;
+    }
+    .hidden { display: none !important; }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    h1, h2 { margin: 0; color: var(--neon); }
+    .badge {
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(123, 97, 255, 0.2);
+      border: 1px solid var(--neon2);
+      color: #d8ccff;
+    }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 6px; }
+    input, textarea, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid #26354d;
+      background: #080d18;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--neon);
+      box-shadow: 0 0 0 2px rgba(0, 245, 212, 0.18);
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .btn-main { background: linear-gradient(90deg, var(--neon), #00c4ff); color: #041017; }
+    .btn-sec { background: #1e293b; color: var(--text); border: 1px solid #334155; }
+    .btn-danger { background: rgba(255, 77, 109, 0.18); color: #ff8fa3; border: 1px solid var(--danger); width: auto; padding: 8px 14px; }
+    button:hover { transform: translateY(-1px); opacity: 0.95; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      background: rgba(0, 245, 212, 0.1);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+    }
+    .msg.err { background: rgba(255, 77, 109, 0.12); border-color: var(--danger); color: #ffb3c1; }
+    .bar-bg {
+      width: 100%;
+      height: 12px;
+      background: #0b1220;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+      border: 1px solid #26354d;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--neon2), var(--neon));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 14px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #1f2d44; text-align: right; }
+    th { color: var(--neon); background: rgba(0, 0, 0, 0.25); }
+    .footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Auth Card -->
+    <div id="authView" class="card" style="max-width: 440px; margin: 40px auto;">
+      <div class="header">
+        <h2>Kalachor Tracker</h2>
+        <span class="badge">Secure</span>
+      </div>
+      <div class="tabs">
+        <button id="tabLogin" class="btn-main">لاگ ان</button>
+        <button id="tabSignup" class="btn-sec">نیا اکاؤنٹ</button>
+      </div>
+
+      <label>رول نمبر (مثلاً 1 یا 101)</label>
+      <input id="rollInput" type="text" placeholder="اپنا رول نمبر لکھیں" />
+
+      <div id="nameWrap" class="hidden">
+        <label>پورا نام</label>
+        <input id="nameInput" type="text" placeholder="اپنا نام لکھیں" />
+      </div>
+
+      <label>پاس ورڈ (کم از کم 6 حروف)</label>
+      <input id="passInput" type="password" placeholder="پاس ورڈ لکھیں" />
+
+      <button id="authSubmit" class="btn-main" style="margin-top: 16px;">لاگ ان کریں</button>
+      <div id="authMsg" class="msg hidden"></div>
+    </div>
+
+    <!-- App View -->
+    <div id="appView" class="hidden">
+      <div class="card">
+        <div class="header">
+          <div>
+            <h1 id="welcomeTitle">خوش آمدید</h1>
+            <span id="roleBadge" class="badge">student</span>
+          </div>
+          <button id="logoutBtn" class="btn-danger">لاگ آؤٹ</button>
+        </div>
+        <div id="appMsg" class="msg hidden"></div>
+      </div>
+
+      <!-- Student Editor -->
+      <div id="studentPanel" class="card">
+        <h2>میری روزانہ کی پروگریس</h2>
+        <div class="row">
+          <div>
+            <label>نام</label>
+            <input id="sName" type="text" placeholder="نام" />
+          </div>
+          <div>
+            <label>رول نمبر</label>
+            <input id="sRoll" type="text" disabled />
+          </div>
+        </div>
+
+        <label>پڑھائی کا فیصد: <strong id="studyVal" style="color:var(--neon)">0%</strong></label>
+        <input id="sStudy" type="range" min="0" max="100" value="0" />
+        <div class="bar-bg"><div id="studyBar" class="bar-fill"></div></div>
+
+        <div class="row">
+          <div>
+            <label>ایکسرسائز / ورزش</label>
+            <select id="sExercise">
+              <option value="نہیں">نہیں</option>
+              <option value="ہاں">ہاں</option>
+              <option value="ہلکی واک">ہلکی واک</option>
+            </select>
+          </div>
+          <div>
+            <label>آج کی روٹین (مختصر)</label>
+            <input id="sRoutine" type="text" placeholder="مثلاً: نماز، پڑھائی، واک" />
+          </div>
+        </div>
+
+        <button id="saveBtn" class="btn-main" style="margin-top: 16px;">محفوظ کریں</button>
+      </div>
+
+      <!-- Owner Admin Panel -->
+      <div id="ownerPanel" class="card hidden">
+        <div class="header">
+          <h2>تمام اسٹوڈنٹس (Owner Panel)</h2>
+          <button id="refreshBtn" class="btn-sec" style="width:auto; padding:8px 14px;">ریفریش</button>
+        </div>
+        <input id="searchInput" type="text" placeholder="نام یا رول نمبر سے تلاش کریں..." />
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>رول نمبر</th>
+                <th>نام</th>
+                <th>پڑھائی</th>
+                <th>ایکسرسائز</th>
+                <th>روٹین</th>
+                <th>رول</th>
+              </tr>
+            </thead>
+            <tbody id="adminTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="footer">Kalachor Notes & Tracker • Written by Arman Ali</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const SUPABASE_URL = 'https://stwvzajdhmzfntjvhohj.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_WCvTH1rdAnUCsuwIYq4nog_v3hZlXTy';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const $ = (id) => document.getElementById(id);
+    let mode = 'login';
+    let currentUser = null;
+    let currentRow = null;
+    let allRows = [];
+
+    const rollToEmail = (roll) => `${roll.trim().toLowerCase().replace(/[^a-z0-9]/g, '')}@kalachor.local`;
+
+    function showMsg(el, text, isErr = false) {
+      el.textContent = text;
+      el.className = isErr ? 'msg err' : 'msg';
+      el.classList.remove('hidden');
+    }
+
+    $('tabLogin').onclick = () => {
+      mode = 'login';
+      $('tabLogin').className = 'btn-main';
+      $('tabSignup').className = 'btn-sec';
+      $('nameWrap').classList.add('hidden');
+      $('authSubmit').textContent = 'لاگ ان کریں';
+    };
+
+    $('tabSignup').onclick = () => {
+      mode = 'signup';
+      $('tabSignup').className = 'btn-main';
+      $('tabLogin').className = 'btn-sec';
+      $('nameWrap').classList.remove('hidden');
+      $('authSubmit').textContent = 'اکاؤنٹ بنائیں';
+    };
+
+    $('sStudy').oninput = () => {
+      const v = $('sStudy').value;
+      $('studyVal').textContent = `${v}%`;
+      $('studyBar').style.width = `${v}%`;
+    };
+
+    $('authSubmit').onclick = async () => {
+      const roll = $('rollInput').value.trim();
+      const pass = $('passInput').value;
+      const name = $('nameInput').value.trim();
+      if (!roll || !pass) return showMsg($('authMsg'), 'رول نمبر اور پاس ورڈ لکھنا ضروری ہے۔', true);
+      if (pass.length < 6) return showMsg($('authMsg'), 'پاس ورڈ کم از کم 6 حروف کا ہونا چاہیے۔', true);
+
+      const email = rollToEmail(roll);
+      if (mode === 'signup') {
+        const { data, error } = await supabase.auth.signUp({ email, password: pass });
+        if (error) return showMsg($('authMsg'), error.message, true);
+        if (data.user) {
+          await supabase.from('student_progress').upsert({
+            id: data.user.id,
+            roll_number: roll,
+            name: name || `Student ${roll}`,
+            role: 'student',
+            study_percent: 0,
+            exercise: 'نہیں',
+            daily_routine: ''
+          });
+        }
+        showMsg($('authMsg'), 'اکاؤنٹ بن گیا! اب لاگ ان ہو رہا ہے...');
+        await initSession();
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({ email, password: pass });
+        if (error) return showMsg($('authMsg'), 'غلط رول نمبر یا پاس ورڈ۔', true);
+        await initSession();
+      }
+    };
+
+    $('saveBtn').onclick = async () => {
+      if (!currentUser) return;
+      const payload = {
+        id: currentUser.id,
+        name: $('sName').value.trim(),
+        roll_number: $('sRoll').value.trim(),
+        study_percent: Number($('sStudy').value),
+        exercise: $('sExercise').value,
+        daily_routine: $('sRoutine').value.trim(),
+        updated_at: new Date().toISOString()
+      };
+      const { error } = await supabase.from('student_progress').upsert(payload);
+      if (error) return showMsg($('appMsg'), error.message, true);
+      showMsg($('appMsg'), 'پروگریس محفوظ ہو گئی!');
+      if (currentRow?.role === 'owner') loadAdminTable();
+    };
+
+    $('refreshBtn').onclick = () => loadAdminTable();
+    $('searchInput').oninput = () => renderTable($('searchInput').value.trim().toLowerCase());
+
+    $('logoutBtn').onclick = async () => {
+      await supabase.auth.signOut();
+      location.reload();
+    };
+
+    function renderTable(q = '') {
+      const tbody = $('adminTbody');
+      const filtered = allRows.filter(r =>
+        (r.name || '').toLowerCase().includes(q) ||
+        (r.roll_number || '').toLowerCase().includes(q)
+      );
+      tbody.innerHTML = filtered.map(r => `
+        <tr>
+          <td>${r.roll_number || '-'}</td>
+          <td>${r.name || '-'}</td>
+          <td style="color:var(--neon); font-weight:700;">${r.study_percent ?? 0}%</td>
+          <td>${r.exercise || '-'}</td>
+          <td>${r.daily_routine || '-'}</td>
+          <td>${r.role || 'student'}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="6" style="text-align:center;">کوئی ریکارڈ نہیں ملا</td></tr>';
+    }
+
+    async function loadAdminTable() {
+      const { data, error } = await supabase
+        .from('student_progress')
+        .select('*')
+        .order('roll_number', { ascending: true });
+      if (error) return showMsg($('appMsg'), error.message, true);
+      allRows = data || [];
+      renderTable($('searchInput').value.trim().toLowerCase());
+    }
+
+    async function initSession() {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        $('authView').classList.remove('hidden');
+        $('appView').classList.add('hidden');
+        return;
+      }
+      currentUser = session.user;
+      $('authView').classList.add('hidden');
+      $('appView').classList.remove('hidden');
+
+      const { data: row } = await supabase
+        .from('student_progress')
+        .select('*')
+        .eq('id', currentUser.id)
+        .maybeSingle();
+
+      const fallbackRoll = (currentUser.email || '').split('@')[0];
+      currentRow = row || { roll_number: fallbackRoll, name: '', role: 'student', study_percent: 0, exercise: 'نہیں', daily_routine: '' };
+
+      $('welcomeTitle').textContent = `خوش آمدید، ${currentRow.name || currentRow.roll_number}`;
+      $('roleBadge').textContent = currentRow.role === 'owner' ? 'OWNER' : 'STUDENT';
+      $('sName').value = currentRow.name || '';
+      $('sRoll').value = currentRow.roll_number || fallbackRoll;
+      $('sStudy').value = currentRow.study_percent ?? 0;
+      $('sStudy').oninput();
+      $('sExercise').value = currentRow.exercise || 'نہیں';
+      $('sRoutine').value = currentRow.daily_routine || '';
+
+      if (currentRow.role === 'owner') {
+        $('ownerPanel').classList.remove('hidden');
+        await loadAdminTable();
+      }
+    }
+
+    initSession();
+  </script>
+</body>
+</html>
