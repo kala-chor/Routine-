@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preparing Routine</title>
+  <style>
+    :root {
+      --bg: #050811;
+      --panel: rgba(13, 20, 38, 0.78);
+      --border: rgba(0, 245, 212, 0.28);
+      --cyan: #00f5d4;
+      --violet: #8b5cf6;
+      --pink: #ff4d8d;
+      --text: #eef6ff;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      top: -80px;
+      left: -80px;
+      background: rgba(0, 245, 212, 0.22);
+    }
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      bottom: -100px;
+      right: -80px;
+      background: rgba(139, 92, 246, 0.24);
+      animation-delay: -5s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, 28px) scale(1.12); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 24px rgba(0, 245, 212, 0.14); }
+      50% { box-shadow: 0 0 38px rgba(139, 92, 246, 0.24); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 960px);
+      margin-top: 14px;
+      animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card {
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 18px;
+      animation: pulseGlow 6s ease-in-out infinite;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(0, 245, 212, 0.55);
+    }
+
+    .hidden { display: none !important; }
+
+    .auth-card {
+      max-width: 440px;
+      margin: 44px auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      margin: 0;
+      font-size: 1.65rem;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, var(--cyan), #67e8f9, var(--violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px solid rgba(139, 92, 246, 0.55);
+      color: #ddd6fe;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: rgba(5, 8, 17, 0.7);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 13px 0 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(6, 10, 22, 0.9);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.16);
+    }
+
+    input[type="range"] {
+      padding: 0;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    button {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--cyan), #38bdf8);
+      color: #041018;
+      box-shadow: 0 8px 24px rgba(0, 245, 212, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 245, 212, 0.36);
+    }
+
+    .btn-ghost {
+      background: rgba(30, 41, 59, 0.75);
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .btn-ghost.active {
+      background: linear-gradient(90deg, rgba(0, 245, 212, 0.22), rgba(139, 92, 246, 0.22));
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    .btn-danger {
+      width: auto;
+      padding: 9px 15px;
+      background: rgba(255, 77, 141, 0.16);
+      color: #ff9ebb;
+      border: 1px solid rgba(255, 77, 141, 0.5);
+    }
+
+    .btn-small {
+      width: auto;
+      padding: 9px 15px;
+    }
+
+    .alert {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      background: rgba(0, 245, 212, 0.12);
+      border: 1px solid rgba(0, 245, 212, 0.4);
+      color: #a7f3d0;
+      animation: fadeSlideUp 0.25s ease;
+    }
+
+    .alert.error {
+      background: rgba(255, 77, 141, 0.14);
+      border-color: rgba(255, 77, 141, 0.55);
+      color: #fecdd3;
+    }
+
+    .progress-track {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(6, 10, 22, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--violet), var(--cyan));
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .stats-row { grid-template-columns: 1fr; }
+    }
+
+    .stat-box {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(6, 10, 22, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-num { font-size: 1.5rem; font-weight: 800; color: var(--cyan); margin-top: 4px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    th {
+      background: rgba(0, 245, 212, 0.08);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 14px;
+      letter-spacing: 0.4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="container">
+    <!-- Auth Card -->
+    <section id="authCard" class="card auth-card">
+      <div class="top-bar">
+        <h1 class="brand">Preparing Routine</h1>
+        <span class="pill">Live</span>
+      </div>
+
+      <div class="tabs">
+        <button id="loginTab" class="btn-ghost active" type="button">Sign In</button>
+        <button id="signupTab" class="btn-ghost" type="button">Create Account</button>
+      </div>
+
+      <label for="nameInput">Name</label>
+      <input id="nameInput" type="text" placeholder="Enter your name" autocomplete="username" />
+
+      <label for="passwordInput">Password</label>
+      <input id="passwordInput" type="password" placeholder="At least 6 characters" autocomplete="current-password" />
+
+      <button id="authBtn" class="btn-primary" style="margin-top: 18px;" type="button">Sign In</button>
+      <div id="authAlert" class="alert hidden"></div>
+      <div class="footer">Made by Kala Chor</div>
+    </section>
+
+    <!-- Main App -->
+    <section id="appCard" class="hidden">
+      <div class="card">
+        <div class="top-bar">
+          <div>
+            <h1 id="welcomeText" class="brand">Welcome</h1>
+            <span id="rolePill" class="pill">student</span>
+          </div>
+          <button id="logoutBtn" class="btn-danger" type="button">Sign Out</button>
+        </div>
+        <div id="appAlert" class="alert hidden"></div>
+      </div>
+
+      <!-- Student Panel -->
+      <div class="card">
+        <div class="top-bar">
+          <h2 style="margin: 0; font-size: 1.2rem;">Daily Progress</h2>
+        </div>
+
+        <label for="studentName">Name</label>
+        <input id="studentName" type="text" placeholder="Your name" />
+
+        <label for="studySlider">Study Progress: <strong id="studyLabel" style="color: var(--cyan);">0%</strong></label>
+        <input id="studySlider" type="range" min="0" max="100" value="0" />
+        <div class="progress-track">
+          <div id="studyFill" class="progress-fill"></div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="exerciseSelect">Exercise</label>
+            <select id="exerciseSelect">
+              <option value="No">No</option>
+              <option value="Yes">Yes</option>
+              <option value="Light Walk">Light Walk</option>
+            </select>
+          </div>
+          <div>
+            <label for="routineInput">Daily Routine</label>
+            <input id="routineInput" type="text" placeholder="Study, walk, revision" />
+          </div>
+        </div>
+
+        <button id="saveBtn" class="btn-primary" style="margin-top: 18px;" type="button">Save Progress</button>
+      </div>
+
+      <!-- Incharge / Owner Panel -->
+      <div id="ownerCard" class="card hidden">
+        <div class="top-bar">
+          <h2 style="margin: 0; font-size: 1.2rem;">All Students (Incharge Panel)</h2>
+          <button id="refreshBtn" class="btn-ghost btn-small" type="button">Refresh</button>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-label">Total Students</div>
+            <div id="statTotal" class="stat-num">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Average Study</div>
+            <div id="statAvg" class="stat-num">0%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Active Exercise</div>
+            <div id="statExercise" class="stat-num">0</div>
+          </div>
+        </div>
+
+        <input id="searchBox" type="text" placeholder="Search by name..." />
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Study</th>
+                <th>Exercise</th>
+                <th>Routine</th>
+                <th>Role</th>
+              </tr>
+            </thead>
+            <tbody id="studentsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="footer">Made by Kala Chor</div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    const SUPABASE_URL = "https://stwvzajdhmzfntjvhohj.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_WCvTH1rdAnUCsuwIYq4nog_v3hZlXTy";
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const $ = (id) => document.getElementById(id);
+    let authMode = "login";
+    let sessionUser = null;
+    let profileRow = null;
+    let allStudents = [];
+
+    const nameToEmail = (name) => {
+      const clean = name
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+      const base = clean.length >= 3 ? clean : `${clean || "user"}student`;
+      return `${base}.routine@gmail.com`;
+    };
+
+    function setAlert(el, msg, isError = false) {
+      el.textContent = msg;
+      el.className = isError ? "alert error" : "alert";
+      el.classList.remove("hidden");
+    }
+
+    function clearAlert(el) {
+      el.classList.add("hidden");
+    }
+
+    $("loginTab").onclick = () => {
+      authMode = "login";
+      $("loginTab").classList.add("active");
+      $("signupTab").classList.remove("active");
+      $("authBtn").textContent = "Sign In";
+      clearAlert($("authAlert"));
+    };
+
+    $("signupTab").onclick = () => {
+      authMode = "signup";
+      $("signupTab").classList.add("active");
+      $("loginTab").classList.remove("active");
+      $("authBtn").textContent = "Create Account";
+      clearAlert($("authAlert"));
+    };
+
+    $("studySlider").oninput = () => {
+      const val = Number($("studySlider").value);
+      $("studyLabel").textContent = `${val}%`;
+      $("studyFill").style.width = `${val}%`;
+    };
+
+    $("authBtn").onclick = async () => {
+      clearAlert($("authAlert"));
+      const rawName = $("nameInput").value.trim();
+      const password = $("passwordInput").value;
+
+      if (!rawName || !password) {
+        return setAlert($("authAlert"), "Please enter both name and password.", true);
+      }
+      if (password.length < 6) {
+        return setAlert($("authAlert"), "Password must be at least 6 characters.", true);
+      }
+
+      const email = nameToEmail(rawName);
+      $("authBtn").disabled = true;
+
+      try {
+        if (authMode === "signup") {
+          const { data, error } = await supabase.auth.signUp({ email, password });
+          if (error) throw error;
+
+          if (data.user) {
+            await supabase.from("student_progress").upsert({
+              id: data.user.id,
+              name: rawName,
+              role: "student",
+              study_percent: 0,
+              exercise: "No",
+              daily_routine: ""
+            });
+          }
+          setAlert($("authAlert"), "Account created. Loading dashboard...");
+          await loadApp();
+        } else {
+          const { error } = await supabase.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          await loadApp();
+        }
+      } catch (err) {
+        setAlert($("authAlert"), err?.message || "Could not complete request.", true);
+      } finally {
+        $("authBtn").disabled = false;
+      }
+    };
+
+    $("saveBtn").onclick = async () => {
+      if (!sessionUser) return;
+      clearAlert($("appAlert"));
+
+      const payload = {
+        id: sessionUser.id,
+        name: $("studentName").value.trim(),
+        study_percent: Number($("studySlider").value),
+        exercise: $("exerciseSelect").value,
+        daily_routine: $("routineInput").value.trim(),
+        updated_at: new Date().toISOString()
+      };
+
+      const { error } = await supabase.from("student_progress").upsert(payload);
+      if (error) {
+        return setAlert($("appAlert"), error.message, true);
+      }
+      setAlert($("appAlert"), "Progress saved.");
+      if (profileRow?.role === "owner") {
+        await loadStudentsTable();
+      }
+    };
+
+    $("refreshBtn").onclick = () => loadStudentsTable();
+    $("searchBox").oninput = () => renderStudents($("searchBox").value.trim().toLowerCase());
+
+    $("logoutBtn").onclick = async () => {
+      await supabase.auth.signOut();
+      location.reload();
+    };
+
+    function updateStats(rows) {
+      $("statTotal").textContent = rows.length;
+      const avg = rows.length
+        ? Math.round(rows.reduce((sum, r) => sum + Number(r.study_percent || 0), 0) / rows.length)
+        : 0;
+      $("statAvg").textContent = `${avg}%`;
+      const active = rows.filter((r) => r.exercise && r.exercise !== "No").length;
+      $("statExercise").textContent = active;
+    }
+
+    function renderStudents(query = "") {
+      const filtered = allStudents.filter((r) =>
+        (r.name || "").toLowerCase().includes(query)
+      );
+
+      $("studentsBody").innerHTML =
+        filtered
+          .map(
+            (r) => `
+          <tr>
+            <td>${r.name || "-"}</td>
+            <td style="color: var(--cyan); font-weight: 700;">${r.study_percent ?? 0}%</td>
+            <td>${r.exercise || "-"}</td>
+            <td>${r.daily_routine || "-"}</td>
+            <td>${r.role || "student"}</td>
+          </tr>
+        `
+          )
+          .join("") ||
+        `<tr><td colspan="5" style="text-align:center; color: var(--muted);">No records found</td></tr>`;
+    }
+
+    async function loadStudentsTable() {
+      const { data, error } = await supabase
+        .from("student_progress")
+        .select("*")
+        .order("name", { ascending: true });
+
+      if (error) {
+        return setAlert($("appAlert"), error.message, true);
+      }
+      allStudents = data || [];
+      updateStats(allStudents);
+      renderStudents($("searchBox").value.trim().toLowerCase());
+    }
+
+    async function loadApp() {
+      const { data: { session }, error } = await supabase.auth.getSession();
+      if (error || !session) {
+        $("authCard").classList.remove("hidden");
+        $("appCard").classList.add("hidden");
+        return;
+      }
+
+      sessionUser = session.user;
+      $("authCard").classList.add("hidden");
+      $("appCard").classList.remove("hidden");
+
+      const { data: row } = await supabase
+        .from("student_progress")
+        .select("*")
+        .eq("id", sessionUser.id)
+        .maybeSingle();
+
+      const fallbackName = (sessionUser.email || "").split("@")[0];
+      profileRow = row || {
+        name: fallbackName,
+        role: "student",
+        study_percent: 0,
+        exercise: "No",
+        daily_routine: ""
+      };
+
+      $("welcomeText").textContent = `Welcome, ${profileRow.name || fallbackName}`;
+      $("rolePill").textContent = profileRow.role === "owner" ? "incharge" : "student";
+      $("studentName").value = profileRow.name || fallbackName;
+      $("studySlider").value = profileRow.study_percent ?? 0;
+      $("studySlider").oninput();
+      $("exerciseSelect").value = profileRow.exercise || "No";
+      $("routineInput").value = profileRow.daily_routine || "";
+
+      if (profileRow.role === "owner") {
+        $("ownerCard").classList.remove("hidden");
+        await loadStudentsTable();
+      } else {
+        $("ownerCard").classList.add("hidden");
+      }
+    }
+
+    loadApp();
+  </script>
+</body>
+</html>
